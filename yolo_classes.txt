@@ -1,0 +1,80 @@
+================================================================================
+          YOLOv8 Pre-trained COCO Classes & Customization Reference Guide
+================================================================================
+
+This reference file contains all 80 standard objects that your YOLOv8 model 
+(yolov8n.pt) can recognize out of the box, along with instructions on how to 
+add or change classes in your 'smart_guide.py' script.
+
+--------------------------------------------------------------------------------
+1. Complete List of All 80 YOLOv8 Classes (Index: Class Name)
+--------------------------------------------------------------------------------
+ 0: person            10: fire hydrant      20: elephant          30: skis
+ 1: bicycle           11: stop sign         21: bear              31: snowboard
+ 2: car               12: parking meter     22: zebra             32: sports ball
+ 3: motorcycle        13: bench             23: giraffe           33: kite
+ 4: airplane          14: bird              24: backpack          34: baseball bat
+ 5: bus               15: cat               25: umbrella          35: baseball glove
+ 6: train             16: dog               26: handbag           36: skateboard
+ 7: truck             17: horse             27: tie               37: surfboard
+ 8: boat              18: sheep             28: suitcase          38: tennis racket
+ 9: traffic light     19: cow               29: frisbee           39: bottle
+
+40: wine glass        50: broccoli          60: dining table      70: toaster
+41: cup               51: carrot            61: toilet            71: sink
+42: fork              52: hot dog           62: tv                72: refrigerator
+43: knife             53: pizza             63: laptop            73: book
+44: spoon             54: donut             64: mouse             74: clock
+45: bowl              55: cake              65: remote            75: vase
+46: banana            56: chair             66: keyboard          76: scissors
+47: apple             57: couch             67: cell phone        77: teddy bear
+48: sandwich          58: potted plant      68: microwave         78: hair drier
+49: orange            59: bed               69: oven              79: toothbrush
+
+--------------------------------------------------------------------------------
+2. How to Add or Change Classes in your Script
+--------------------------------------------------------------------------------
+If you want to track a new object class (e.g., a "dog" with ID 16 and a 
+"backpack" with ID 24), open your 'smart_guide.py' script and make three edits:
+
+Step A: Add the Index and Class Name to the TARGET_CLASSES dictionary (Line 21)
+--------------------------------------------------------------------------------
+TARGET_CLASSES = {
+    0: "person",
+    1: "bicycle",
+    2: "car",
+    56: "chair",
+    60: "table",
+    16: "dog",       # <-- ADDED
+    24: "backpack"   # <-- ADDED
+}
+
+Step B: Add the Specific Voice Alert text to the VOICE_PHRASES dictionary (Line 31)
+--------------------------------------------------------------------------------
+VOICE_PHRASES = {
+    "person": "Person detected ahead",
+    "chair": "Chair detected ahead",
+    "table": "Table detected ahead",
+    "car": "Vehicle detected ahead",
+    "bicycle": "Vehicle detected ahead",
+    "dog": "Animal detected ahead",         # <-- ADDED
+    "backpack": "Bag detected ahead"        # <-- ADDED
+}
+
+Step C: Add a Bounding Box Overlay Color to the CLASS_COLORS dictionary (Line 41)
+--------------------------------------------------------------------------------
+(OpenCV uses BGR values - Blue, Green, Red)
+
+CLASS_COLORS = {
+    "person": (0, 255, 0),        # Bright Neon Green
+    "chair": (255, 144, 30),      # Steel Blue
+    "table": (0, 165, 255),       # Bright Orange
+    "car": (0, 0, 255),           # Vibrant Red
+    "bicycle": (255, 0, 255),     # Purple/Magenta
+    "dog": (100, 200, 255),       # Light Brown/Peach (ADDED)
+    "backpack": (200, 50, 50)     # Navy Blue (ADDED)
+}
+
+================================================================================
+Enjoy customizing your SmartGuide Prototype!
+================================================================================
